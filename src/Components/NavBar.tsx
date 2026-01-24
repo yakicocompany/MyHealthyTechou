@@ -48,7 +48,7 @@ const Navbar = () => {
           <div>Most Popular</div>
           <div>About</div>
           <div>
-            <button className="py-2 px-4 rounded-3xl bg-blue-800 text-white">
+            <button className="py-2 px-4 rounded-3xl bg-white text-black">
               Login 
             </button>
           </div>
@@ -62,10 +62,10 @@ const Navbar = () => {
         <div>Most Popular</div>
         <div>About</div>
         <div>
-            <button className="py-2 px-4 rounded-3xl bg-blue-800 text-white">
+            <button className="py-2 px-4 rounded-3xl bg-white text-black">
               Login 
             </button>
-          </div>
+        </div>
 
       </div>
     </div>
