@@ -1,4 +1,7 @@
 import { useState } from "react";
+import ImageComponent from "./image";
+
+
 
 const Navbar = () => {
   const [open, setOpen] = useState<boolean>(false);
@@ -6,9 +9,10 @@ const Navbar = () => {
   return (
     <div className="w-full h-16 p-5 md:h-20 flex items-center justify-between bg-[#713200] ">
       {/* LOGO */}
+      <ImageComponent src="logo.png" width={120} height={120} alt="Logo" />
       <div className="flex items-center gap-4 text-2xl font-bold">
 
-        <span>food blog</span>
+        <span>My Healthy Techou</span>
       </div>
 
       {/* MOBILE MENU */}
