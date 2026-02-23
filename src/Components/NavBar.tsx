@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ImageComponent from "./image";
+import ImageComponent from "./Image";
 
 
 
