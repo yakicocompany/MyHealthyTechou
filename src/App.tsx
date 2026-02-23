@@ -1,15 +1,23 @@
+import { Routes, Route } from "react-router-dom"
 import Navbar from "./Components/NavBar"
+import Home from "./pages/Home"
+import Trending from "./pages/Trending"
+import Popular from "./pages/Popular"
+import About from "./pages/About"
+
 function App() {
-  
   return (
     <div className="">
       {/* Navbar */}
       <Navbar/>
 
-      {/* Most recent Article/recipe */}
-      {/* most viewed articles */}
-      {/* most recent recipes */}
-      {/* most viewed recipes */}
+      {/* Routes */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/trending" element={<Trending />} />
+        <Route path="/popular" element={<Popular />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
     </div>
   )
 }

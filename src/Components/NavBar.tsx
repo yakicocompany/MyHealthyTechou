@@ -1,7 +1,6 @@
 import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import ImageComponent from "./Image";
-
-
 
 const Navbar = () => {
   const [open, setOpen] = useState<boolean>(false);
@@ -9,11 +8,10 @@ const Navbar = () => {
   return (
     <div className="w-full h-16 p-5 md:h-20 flex items-center justify-between bg-[#713200] ">
       {/* LOGO */}
-      
-      <div className="flex items-center gap-4 text-2xl font-bold">
+      <Link to="/" className="flex items-center gap-4 text-2xl font-bold hover:opacity-80 transition-opacity">
         <ImageComponent src="logo.png" width={120} height={120} alt="Logo" />
         <span>My Healthy Techou</span>
-      </div>
+      </Link>
 
       {/* MOBILE MENU */}
       <div className="md:hidden">
@@ -47,10 +45,10 @@ const Navbar = () => {
             open ? "-right-0" : "-right-[100%]"
           }`}
         >
-          <div>Home</div>
-          <div>Trending</div>
-          <div>Most Popular</div>
-          <div>About</div>
+          <NavLink to="/" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Home</NavLink>
+          <NavLink to="/trending" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Trending</NavLink>
+          <NavLink to="/popular" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Most Popular</NavLink>
+          <NavLink to="/about" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>About</NavLink>
           <div>
             <button className="py-2 px-4 rounded-3xl bg-white text-black">
               Login 
@@ -59,12 +57,12 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* DESKTOP MENU */}
+        {/* DESKTOP MENU */}
       <div className="hidden md:flex items-center gap-8 xl:gap-12 font-medium">
-        <div>Home</div>
-        <div>Trending</div>
-        <div>Most Popular</div>
-        <div>About</div>
+        <NavLink to="/" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Home</NavLink>
+        <NavLink to="/trending" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Trending</NavLink>
+        <NavLink to="/popular" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Most Popular</NavLink>
+        <NavLink to="/about" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>About</NavLink>
         <div>
             <button className="py-2 px-4 rounded-3xl bg-white text-black">
               Login 
