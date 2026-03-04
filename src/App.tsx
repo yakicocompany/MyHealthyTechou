@@ -4,6 +4,7 @@ import Home from "./pages/Home"
 import Trending from "./pages/Trending"
 import Popular from "./pages/Popular"
 import About from "./pages/About"
+import Login from "./pages/Login"
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/trending" element={<Trending />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/popular" element={<Popular />} />
         <Route path="/about" element={<About />} />
       </Routes>

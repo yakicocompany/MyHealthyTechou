@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import ImageComponent from "./Image";
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from '@clerk/clerk-react';
+
 
 const Navbar = () => {
   const [open, setOpen] = useState<boolean>(false);
@@ -63,11 +65,19 @@ const Navbar = () => {
         <NavLink to="/trending" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Trending</NavLink>
         <NavLink to="/popular" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Most Popular</NavLink>
         <NavLink to="/about" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>About</NavLink>
-        <div>
+        
+         {/* Show the sign-in and sign-up buttons when the user is signed out */}
+      <SignedOut>
+        <NavLink to="/login">
             <button className="py-2 px-4 rounded-3xl bg-white text-black">
               Login 
             </button>
-        </div>
+        </NavLink>
+      </SignedOut>
+      {/* Show the user button when the user is signed in */}
+      <SignedIn>
+        <UserButton />
+      </SignedIn>
 
       </div>
     </div>
