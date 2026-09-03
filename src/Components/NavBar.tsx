@@ -52,9 +52,17 @@ const Navbar = () => {
           <NavLink to="/popular" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>Most Popular</NavLink>
           <NavLink to="/about" className={({ isActive }) => isActive ? "text-yellow-300" : ""}>About</NavLink>
           <div>
-            <button className="py-2 px-4 rounded-3xl bg-white text-black">
-              Login 
-            </button>
+            <SignedOut>
+              <NavLink to="/login">
+                <button className="py-2 px-4 rounded-3xl bg-white text-black">
+                Login 
+                </button>
+              </NavLink>
+            </SignedOut>
+          {/* Show the user button when the user is signed in */}
+          <SignedIn>
+            <UserButton />
+          </SignedIn>
           </div>
         </div>
       </div>
